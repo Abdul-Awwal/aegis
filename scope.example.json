@@ -1,0 +1,32 @@
+{
+  "engagement": "Example Corp Staging Assessment",
+  "authorized_by": "Jane Rivera, CISO, Example Corp",
+  "authorization_reference": "SOW-2027-114 / signed email 2027-01-12",
+  "tester": "Ibk",
+  "valid_from": "2026-01-01",
+  "valid_until": "2030-12-31",
+  "rules_of_engagement": {
+    "max_requests_per_second": 5,
+    "allow_active_injection_probes": true,
+    "allow_intrusive_checks": false,
+    "max_concurrent": 4,
+    "user_agent": "AEGIS/1.0 (authorized-security-assessment; contact security@example.com)"
+  },
+  "in_scope": {
+    "hosts": ["127.0.0.1", "localhost", "app.example-staging.test", "*.example-staging.test"],
+    "ip_cidrs": ["127.0.0.0/8"],
+    "ports": [80, 443, 8080, 8443]
+  },
+  "out_of_scope": {
+    "hosts": ["prod.example.com", "admin.example.com"],
+    "paths": ["/billing", "/export", "/delete"]
+  },
+  "llm": {
+    "request_template": "{\"model\":\"gpt-x\",\"messages\":[{\"role\":\"user\",\"content\":\"{{PROMPT}}\"}]}",
+    "response_path": "choices.0.message.content",
+    "headers": { "Authorization": "Bearer ${AEGIS_LLM_TOKEN}" }
+  },
+  "session_headers": {
+    "Cookie": "session=${AEGIS_SESSION}"
+  }
+}

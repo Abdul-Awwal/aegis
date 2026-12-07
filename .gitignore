@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# NEVER commit real engagement data (scopes contain auth, reports contain findings)
+scope.json
+scope.local.json
+*-scope*.json
+report*.html
+*-baseline.html
+*-full.html
+*-param.html
+*-v*.html
+*-Security-Assessment-*.pdf
+read.md
+.env
+# ...but keep the sanitized example
+!scope.example.json
